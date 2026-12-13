@@ -1,6 +1,6 @@
 # Étude d'article : Ontology Generation using Large Language Models
 
-Ce dépôt contient la présentation (≈ 20 min, en binôme) pour le Master ISA, modules Représentation des connaissances et Web sémantique.
+Ce dépôt contient la présentation (≈ 15 min, en binôme) pour le Master ISA, modules Représentation des connaissances et Web sémantique.
 
 Article étudié : A. S. Lippolis, M. J. Saeedizade, R. Keskisärkkä, S. Zuppiroli, M. Ceriani, A. Gangemi, E. Blomqvist, A. G. Nuzzolese, *Ontology Generation using Large Language Models*, ESWC 2025, LNCS pp. 321–341, arXiv:2503.05388.
 
