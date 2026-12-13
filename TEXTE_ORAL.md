@@ -2,242 +2,193 @@
 
 Lippolis, Saeedizade, Keskisärkkä, Zuppiroli, Ceriani, Gangemi, Blomqvist, Nuzzolese — ESWC 2025.
 
-- **Durée visée** : environ 19 min 40 s, démo comprise, ce qui laisse une marge sur les 20 minutes.
+- **Durée visée** : environ 14 min 40 s, démo comprise, ce qui laisse une marge sur les 15 minutes.
 - **Répartition** : l’orateur **A** (Lucas Lamiss) présente le contexte et la solution, puis les forces, les limites et la conclusion. L’orateur **B** (Bastien Teisseire) présente l'état de l'art, les résultats et la lecture critique sous l'angle des cours. La démo se fait à deux.
 - **Rythme** : environ 130 à 140 mots par minute. Le temps cumulé est indiqué entre crochets.
 - *En italique* : les gestes et indications de scène.
+- **Si l'on prend du retard** : la slide 9 peut se réduire à sa dernière phrase et l'étape 4 de la démo peut être sautée, ce qui fait gagner environ 1 minute.
 
 ---
 
-## Partie 1 — Problématique (A, ≈ 3 min 45)
+## Partie 1 — Problématique (A, ≈ 2 min 35)
 
-### Slide 1 · Titre — A · 0:40 [0:40]
+### Slide 1 · Titre — A · 0:30 [0:30]
 
-Bonjour à tous. Nous allons vous présenter *Ontology Generation using Large Language Models*, un article publié à l'ESWC 2025, dans la Research Track.
+Bonjour à tous. Nous allons vous présenter *Ontology Generation using Large Language Models*, publié à l'ESWC 2025.
 
-Il réunit deux équipes très connues en ingénierie ontologique : celle de Bologne et de l'ISTC-CNR, avec Aldo Gangemi et Andrea Nuzzolese, et celle de Linköping, avec Eva Blomqvist. Ce sont, entre autres, les auteurs de la méthodologie eXtreme Design et des Ontology Design Patterns que nous avons vus en cours.
+Les auteurs sont les équipes de Bologne, avec Gangemi et Nuzzolese, et de Linköping, avec Eva Blomqvist : ce sont eux qui ont proposé eXtreme Design et les Ontology Design Patterns vus en cours.
 
-La question est simple : un LLM peut-il écrire un brouillon d'ontologie OWL à partir des besoins tels qu'on les exprime en eXtreme Design, c'est-à-dire des user stories et des questions de compétence ?
+Leur question : un LLM peut-il écrire un brouillon d'ontologie OWL à partir de user stories et de questions de compétence ?
 
-### Slide 2 · Plan — A · 0:20 [1:00]
+### Slide 2 · Plan — A · 0:15 [0:45]
 
-Nous suivons six temps : la problématique, la solution, le positionnement, les résultats, puis notre regard critique. Nous terminerons par une courte démo. Les auteurs n'ont pas publié de pipeline exécutable, mais ils ont publié leurs ontologies générées : nous les avons vérifiées nous-mêmes.
+Nous verrons la problématique, la solution, le positionnement, les résultats et notre regard critique, puis une courte démo sur les ontologies que les auteurs ont publiées.
 
-### Slide 3 · Problématique — A · 1:00 [2:00]
+### Slide 3 · Problématique — A · 0:40 [1:25]
 
-Le point de départ est connu : concevoir une ontologie coûte cher, même pour un expert.
+Concevoir une ontologie coûte cher. Il faut connaître le domaine et savoir modéliser en OWL. Les méthodologies vues en cours, Methontology, NeOn, eXtreme Design ou LOT, encadrent le travail mais ne l'automatisent pas. Tout reste essentiellement manuel, et créer, relire et valider des axiomes est long et cognitivement coûteux.
 
-D'abord, il faut une double compétence : connaître le domaine et savoir modéliser, c'est-à-dire maîtriser la logique, OWL et les patrons de conception.
+*(montrer l'encadré sombre)* L'hypothèse des auteurs : un LLM bien guidé peut produire un **brouillon** qui fait gagner du temps, sans remplacer l'ontologue. Ils se limitent volontairement au prompt engineering, sans fine-tuning : c'est simple à mettre en place et facile à faire évoluer.
 
-Ensuite, les méthodologies que nous avons étudiées, Methontology, NeOn, eXtreme Design et plus récemment LOT, encadrent le travail mais ne l'automatisent pas. Tout reste essentiellement manuel.
+### Slide 4 · Notions — A · 0:50 [2:15]
 
-Enfin, créer, relire et valider des axiomes est long et cognitivement coûteux.
+Trois notions pour la suite.
 
-*(montrer l'encadré sombre)* L'hypothèse des auteurs est donc qu'un LLM bien guidé peut produire un **brouillon** qui fait gagner du temps. Le but n'est pas de remplacer l'ontologue. Ils se limitent volontairement au prompt engineering, sans fine-tuning : c'est simple à mettre en place et facile à faire évoluer.
+La **user story** est un récit du domaine : « Fabio Bianchi est un acteur italien employé au théâtre depuis mai 2004. »
 
-### Slide 4 · Notions — A · 1:15 [3:15]
+La **question de compétence**, ou CQ, est une question à laquelle l'ontologie doit répondre : « Quand tel acteur a-t-il commencé à travailler pour tel théâtre ? »
 
-Trois notions sont nécessaires pour la suite.
+La **CQ verification** : une CQ est dite modélisée si l'on peut écrire la requête SPARQL qui y répond. *(montrer le code)* Ici, il faut une classe Employment et deux propriétés. Retenez que ce critère vérifie la présence du vocabulaire, pas la qualité de la modélisation.
 
-La **user story** est un petit récit du domaine en langue naturelle. Par exemple : « Fabio Bianchi est un acteur italien employé au théâtre depuis mai 2004. »
+Enfin, la catégorie de CQ la plus fréquente est la « réification » : des relations n-aires, souvent datées.
 
-La **question de compétence**, ou CQ, est une question à laquelle l'ontologie doit permettre de répondre : « À quel moment tel acteur a-t-il commencé à travailler pour tel théâtre ? »
+### Slide 5 · Questions de recherche — A · 0:20 [2:35]
 
-La **CQ verification**, enfin, vient des travaux de Blomqvist en 2012 : une CQ est dite modélisée si l'ontologie contient tous les éléments nécessaires pour écrire la requête SPARQL qui y répond. *(montrer le code)* Ici, il faut une classe Employment, une propriété hasEmployee et une propriété hasStartDate.
-
-Retenez une chose : ce critère ne juge pas la qualité de la modélisation, seulement la présence du vocabulaire. Nous y reviendrons.
-
-Les CQ sont classées en quatre catégories : propriété de données, propriété d'objet, réification et restriction. La « réification » est de loin la plus fréquente : ce sont des relations n-aires, souvent datées, comme « qui joue quel rôle, dans quelle production, à quel moment ».
-
-### Slide 5 · Questions de recherche — A · 0:30 [3:45]
-
-L'article pose trois questions. Q1 : jusqu'où un LLM satisfait-il un ensemble d'exigences ? Q2 : comment évaluer une ontologie générée ? Q3 : quelles sont les forces et les faiblesses typiques de ces ontologies ? La Q2 contient selon nous à la fois l'apport le plus intéressant et le point le plus discutable de l'article.
+Trois questions : jusqu'où un LLM satisfait-il les exigences ? Comment évaluer une ontologie générée ? Quelles sont ses forces et faiblesses typiques ? La deuxième contient selon nous à la fois l'apport le plus intéressant et le point le plus discutable de l'article.
 
 ---
 
-## Partie 2 — Solution (A, ≈ 3 min 10)
+## Partie 2 — Solution (A, ≈ 2 min 25)
 
-### Slide 6 · Deux techniques — A · 1:30 [5:15]
+### Slide 6 · Deux techniques — A · 1:10 [3:45]
 
-L'article propose deux techniques de prompting, qui traitent toutes les deux **une CQ à la fois**.
+Les deux techniques de prompting traitent **une CQ à la fois**.
 
-*(bande bleue)* La première, **Memoryless CQbyCQ**, reprend la technique CQbyCQ présentée par Saeedizade et Blomqvist à l'ESWC 2024, en lui retirant la mémoire. Pour chaque CQ, le modèle reçoit la user story et la question, avec un persona d'ontologue, des rappels sur la syntaxe Turtle et une liste de pièges à éviter. En revanche, il ne voit ni les autres CQ ni l'ontologie déjà construite. On obtient un fichier OWL par CQ, et on fusionne tout à la fin. Le contexte est ainsi réduit d'environ 60 %. Selon les auteurs, un contexte long distrait le modèle, et des petits chevauchements entre morceaux se corrigent plus facilement que des incohérences.
+*(bande bleue)* **Memoryless CQbyCQ** reprend la technique CQbyCQ de l'ESWC 2024, sans mémoire. Pour chaque CQ, le modèle reçoit la story et la question, avec un persona d'ontologue, des rappels sur la syntaxe Turtle et une liste de pièges à éviter, mais il ne voit ni les autres CQ ni l'ontologie déjà construite. On fusionne les fichiers à la fin. Le contexte est réduit d'environ 60 %, car selon les auteurs un contexte long distrait le modèle, et de petits chevauchements entre fichiers se corrigent plus facilement que des incohérences.
 
-*(bande orange)* La seconde, **Ontogenia**, développe un poster de 2024. Elle combine le *prompting métacognitif* de Wang et Zhao (le modèle doit comprendre, juger, critiquer, confirmer et évaluer sa confiance) avec la méthode eXtreme Design. Le prompt contient des Ontology Design Patterns en OWL. Surtout, l'ontologie produite à l'étape *i* est réinjectée dans le prompt de l'étape *i+1*. La procédure compte neuf étapes : analyser la CQ, la décomposer, ajouter des sous-classes et des restrictions, valider, puis tester avec des individus.
+*(bande orange)* **Ontogenia** combine un prompting *métacognitif* (le modèle doit comprendre, critiquer et évaluer sa confiance) avec eXtreme Design : le prompt contient des Ontology Design Patterns, et l'ontologie produite à l'étape *i* est réinjectée à l'étape *i+1*. La procédure compte neuf étapes, de l'analyse de la CQ jusqu'au test avec des individus.
 
-### Slide 7 · Comparaison — A · 0:50 [6:05]
+### Slide 7 · Comparaison — A · 0:35 [4:20]
 
-Ce tableau résume ce qui distingue les deux prompts : la mémoire, la stratégie (décomposition ou métacognition), l'injection d'ODP, la demande explicite de labels et de propriétés inverses, la liste de pièges et la manière de traiter les relations n-aires.
+Ce tableau résume ce qui distingue les deux prompts : la mémoire, la stratégie, l'injection de patrons, la demande de labels et de propriétés inverses, la liste de pièges et le traitement des relations n-aires.
 
-*(montrer la phrase en bas)* Première remarque critique : les deux prompts diffèrent sur six dimensions à la fois, et l'article ne fait pas d'étude d'ablation. Quand Ontogenia fait mieux, on ne sait pas si c'est grâce à la mémoire, aux patrons ou à la métacognition.
+*(montrer la phrase en bas)* Première remarque critique : les deux prompts diffèrent sur six dimensions à la fois, sans étude d'ablation. Quand Ontogenia fait mieux, on ne sait pas si c'est grâce à la mémoire, aux patrons ou à la métacognition.
 
-### Slide 8 · Modes de génération — A · 0:50 [6:55]
+### Slide 8 · Modes de génération — A · 0:40 [5:00]
 
-Les deux techniques sont testées dans deux modes.
+Deux modes sont testés. En **génération indépendante**, chaque CQ produit son module, sur tout le jeu de données, mais avec GPT-4 seulement. En **génération incrémentale**, une story produit une seule ontologie, avec trois modèles, GPT-4, o1-preview et Llama 3.1 405B, mais sur trois stories seulement : hôpital, musique et théâtre, soit 45 CQ.
 
-En **génération indépendante**, chaque CQ produit son propre module. C'est fait sur tout le jeu de données, mais avec GPT-4 seulement.
+Deux mesures à retenir : un **élément superflu** est une classe ou une propriété qu'aucune requête de test n'utilise, et un **problème mineur** signifie qu'il ne manque qu'une propriété.
 
-En **génération incrémentale**, toutes les CQ d'une story produisent une seule ontologie. C'est fait avec trois modèles (GPT-4, o1-preview et Llama 3.1 405B), mais uniquement sur trois stories d'un cours de master : hôpital, musique et théâtre, avec 15 CQ chacune.
-
-Les auteurs définissent trois notions qui serviront de mesures. Le **module minimal** est l'ontologie de référence réduite à ce qui sert à une CQ. Un **élément superflu** est une classe ou une propriété qu'aucune requête de test n'utilise. Un **problème mineur** signifie qu'il ne manque qu'une seule propriété pour que la CQ soit modélisée.
-
-Je passe la parole à Bastien pour le positionnement et les résultats.
+Bastien, à toi.
 
 ---
 
-## Partie 3 — État de l'art (B, ≈ 1 min)
+## Partie 3 — État de l'art (B, ≈ 40 s)
 
-### Slide 9 · Positionnement — B · 1:00 [7:55]
+### Slide 9 · Positionnement — B · 0:40 [5:40]
 
-Merci. Côté méthodologie, l'article s'inscrit dans la lignée d'eXtreme Design, ce qui est logique vu ses auteurs.
+Merci. Côté méthodologie, l'article s'inscrit logiquement dans la lignée d'eXtreme Design. Côté LLM, les travaux précédents traitent soit des sous-tâches, comme LLMs4OL qui extrait des relations sans construire d'ontologie, soit un seul cas d'étude, comme NeOn-GPT. Les vrais prédécesseurs sont ceux des auteurs eux-mêmes : CQbyCQ et le poster Ontogenia. L'évaluation reprend les critères de Rebboud et al.
 
-Côté LLM, les travaux précédents traitent soit des sous-tâches, soit des cas isolés. LLMs4OL, à l'ISWC 2023, extrait des relations entre classes, mais ne construit pas d'ontologie complète. Mateiu et Groza affinent GPT pour traduire des phrases contrôlées en axiomes de logique de description, mais ces phrases sont peu réalistes. NeOn-GPT et LLMs4Life proposent un pipeline complet, mais avec un seul prompt et un seul cas d'étude.
-
-Les deux vrais prédécesseurs sont ceux des auteurs eux-mêmes : CQbyCQ à l'ESWC 2024 et le poster Ontogenia. L'évaluation, elle, reprend les critères proposés par Rebboud et al. à l'ISWC 2024.
-
-En résumé, la contribution revendiquée est triple : deux prompts améliorés, un jeu de données de modules minimaux et une évaluation multidimensionnelle. C'est un travail de consolidation, pas une rupture.
+La contribution est triple : deux prompts améliorés, un jeu de données de modules minimaux et une évaluation sur plusieurs angles. C'est une consolidation, pas une rupture.
 
 ---
 
-## Partie 4 — Évaluation (B, ≈ 4 min 20)
+## Partie 4 — Évaluation (B, ≈ 3 min 10)
 
-### Slide 10 · Protocole — B · 1:00 [8:55]
+### Slide 10 · Protocole — B · 0:50 [6:30]
 
-Le jeu de données compte dix ontologies, cent CQ et vingt-neuf user stories. Elles viennent de quatre projets européens réels (Polifonia, Onto-DESIDE, WHOW et IKS) et d'un cours de master. Pour chaque CQ, un module minimal sert de référence. La réification domine : 62 CQ sur 100.
+Le jeu de données compte dix ontologies, cent CQ et vingt-neuf stories, issues de quatre projets européens réels, comme Polifonia, et d'un cours de master. Pour chaque CQ, un module minimal sert de référence. 62 % des CQ relèvent de la réification.
 
-L'évaluation a quatre angles : la proportion de CQ modélisées, avec une version tolérante qui ignore les problèmes mineurs, notée « IG » ; les pitfalls critiques détectés par OOPS! ; le taux d'éléments superflus ; et l'avis de deux experts, qui ont corrigé les ontologies comme des copies d'étudiants, avec un accord κ de 0,61.
+Quatre angles d'évaluation : la proportion de CQ modélisées, les pitfalls critiques détectés par OOPS!, le taux d'éléments superflus et l'avis de deux experts, qui ont corrigé les ontologies comme des copies d'étudiants. Attention : les trois derniers ne portent que sur la génération incrémentale, donc sur 45 CQ. La référence humaine, ce sont des étudiants novices, dans la première et la dernière version de leur rendu.
 
-Attention : faute de temps, d'après les auteurs, les trois derniers angles ne portent que sur la génération incrémentale, donc sur 45 CQ.
+### Slide 11 · Couverture des CQ — B · 0:45 [7:15]
 
-La référence humaine est constituée d'étudiants novices, dans la première et la dernière version de leur rendu.
+Le résultat principal : *(montrer la barre noire)* o1-preview avec Ontogenia modélise **les 45 CQ**. Toutes les combinaisons avec les nouveaux prompts dépassent la version finale des étudiants, à 0,83, alors que ces étudiants avaient eu un retour de l'enseignant. Et Memoryless bat l'ancien CQbyCQ : 0,93 contre 0,73 avec GPT-4. Pour les auteurs, c'est la preuve que raccourcir le contexte aide le modèle.
 
-### Slide 11 · Couverture des CQ — B · 1:00 [9:55]
+En génération indépendante, avec GPT-4 sur tout le jeu, on obtient 0,91 et 0,84, mais les scores tombent à 0 et 0,66 sur les CQ complexes.
 
-Voici le résultat principal. *(montrer la barre noire)* o1-preview avec Ontogenia modélise **les 45 CQ**.
+Rappel : « modélisée » veut seulement dire qu'on peut écrire la requête SPARQL.
 
-Plus largement, toutes les combinaisons de LLM et de nouveaux prompts dépassent la version finale des étudiants, à 0,83, alors que ces étudiants avaient eu un retour de l'enseignant.
+### Slide 12 · OOPS! — B · 0:35 [7:50]
 
-Memoryless CQbyCQ bat aussi l'ancien CQbyCQ : 0,93 contre 0,73 avec GPT-4. Les auteurs y voient la preuve que raccourcir le contexte aide le modèle.
+Avec OOPS!, le pitfall critique le plus fréquent est **P19 : plusieurs domaines ou portées** pour une même propriété.
 
-En génération indépendante, avec GPT-4 sur tout le jeu, on obtient 0,91 et 0,84. Mais sur les CQ complexes, les scores tombent à 0 et 0,66.
+C'est une notion du cours : deux rdfs:domain ne veulent pas dire « l'un ou l'autre » mais **« les deux à la fois »**, comme une intersection. Cela produit des inférences non voulues, voire une incohérence.
 
-Rappel important : « modélisée » veut seulement dire qu'on peut écrire la requête SPARQL.
+Llama cumule le plus de pitfalls, o1 avec Memoryless en a le moins. *(pointer la dernière colonne)* Retenez le 0 en face de P19 pour Ontogenia avec o1 : nous y reviendrons.
 
-### Slide 12 · OOPS! — B · 0:50 [10:45]
+### Slide 13 · Éléments superflus — B · 0:25 [8:15]
 
-Deuxième angle : le scanner OOPS!. Le pitfall critique le plus fréquent est **P19 : plusieurs domaines ou portées** pour une même propriété.
+Sur les éléments superflus, le classement s'inverse : l'ancien CQbyCQ est le plus concis, et Llama atteint environ 40 % d'éléments superflus, par exemple *employedSince* et *employmentStartDate* pour la même CQ. Les auteurs reconnaissent que cette mesure pénalise aussi les taxonomies, et répondent qu'un élément de trop se supprime plus facilement qu'un élément manquant se rajoute.
 
-C'est une notion centrale du cours de M1. En RDFS comme en OWL, deux rdfs:domain ne signifient pas « l'un ou l'autre » mais **« les deux à la fois »**, comme un owl:intersectionOf. Cela produit des inférences non voulues, et parfois une incohérence.
+### Slide 14 · Experts — B · 0:35 [8:50]
 
-Llama est le modèle qui cumule le plus de pitfalls ; o1 avec Memoryless en a le moins. *(pointer la dernière colonne)* Retenez le 0 en face de P19 pour Ontogenia avec o1 : nous y reviendrons.
-
-### Slide 13 · Éléments superflus — B · 0:50 [11:35]
-
-Troisième angle : les éléments superflus. Pour la lisibilité, nous avons calculé la moyenne des trois stories du Tableau 2.
-
-Le constat est inversé : l'ancien CQbyCQ est le plus concis. Les nouveaux prompts produisent beaucoup de redondance, et Llama atteint environ 40 % d'éléments superflus. L'article donne un exemple : *employedSince* et *employmentStartDate*, générés pour la même CQ.
-
-Les auteurs relativisent : un élément de trop se supprime plus facilement qu'une CQ manquante se rajoute. Ils reconnaissent aussi que cette mesure pénalise les taxonomies et la généralisation.
-
-### Slide 14 · Experts — B · 0:40 [12:15]
-
-Enfin, deux ingénieurs de la connaissance ont corrigé les sorties de Llama et d'o1. Le jugement « adéquat » est plus exigeant que « modélisé » : il tient compte de l'utilisabilité et du nommage. o1 avec Ontogenia obtient 1,0 sur deux stories. Llama reste autour de 0,6, avec un nommage incohérent, des cycles dans la taxonomie et des cardinalités mal formées.
-
-*(pointer l'encadré orange)* Et selon les experts, **tous les fichiers sans exception** ont des domaines et des portées incorrects. C'est notre transition vers la critique.
+Enfin, deux ingénieurs de la connaissance ont corrigé les sorties de Llama et d'o1. Leur jugement « adéquat » est plus exigeant que « modélisé » : il tient compte de l'utilisabilité et du nommage. o1 avec Ontogenia obtient 1,0 sur deux stories ; Llama reste autour de 0,6, avec un nommage incohérent et des cycles dans la taxonomie. *(pointer l'encadré orange)* Mais selon eux, **tous les fichiers sans exception** ont des domaines et des portées incorrects. C'est notre transition vers la critique.
 
 ---
 
-## Partie 5 — Regard critique (A puis B, ≈ 4 min)
+## Partie 5 — Regard critique (B, A puis B, ≈ 3 min 15)
 
-### Slide 15 · Phrase clé — B · 0:15 [12:30]
+### Slide 15 · Phrase clé — B · 0:15 [9:05]
 
-*(laisser lire, puis)* Notre critique tient en une phrase : pouvoir écrire la requête SPARQL ne garantit pas une ontologie OWL utilisable. La métrique principale de l'article est lexicale. Elle ne dit rien de ce qu'un raisonneur fera de l'ontologie.
+*(laisser lire, puis)* Pouvoir écrire la requête SPARQL ne garantit pas une ontologie OWL utilisable. La métrique principale est lexicale : elle ne dit rien de ce qu'un raisonneur fera de l'ontologie.
 
-### Slide 16 · Forces — A · 0:40 [13:10]
+### Slide 16 · Forces — A · 0:30 [9:35]
 
-Commençons par être justes avec l'article. Il est ancré dans une vraie méthodologie, eXtreme Design, avec des CQ testables. Il fournit un jeu de données réutilisable et le protège contre la fuite vers les données d'entraînement grâce à une archive chiffrée. Son évaluation sur quatre angles montre que ces angles se contredisent : c'est un résultat en soi. Enfin, tout est publié, et c'est ce qui nous a permis de vérifier nous-mêmes. Sa conclusion reste mesurée : un copilote, pas un remplaçant.
+Soyons justes avec l'article. Il s'appuie sur une vraie méthodologie, eXtreme Design, avec des CQ testables. Il fournit un jeu de données réutilisable et protégé contre la fuite, montre que les angles d'évaluation se contredisent, et publie toutes ses sorties, ce qui nous a permis de le vérifier. Sa conclusion reste mesurée : un copilote, pas un remplaçant.
 
-### Slide 17 · Limites méthodologiques — A · 1:00 [14:10]
+### Slide 17 · Limites méthodologiques — A · 0:50 [10:25]
 
-Côté méthode, nous avons six réserves.
+Côté méthode, nos réserves principales. L'**échelle** : 45 CQ issues d'un cours de 2008. Une **seule exécution** par configuration, sans variance ni test statistique, alors que les LLM sont stochastiques ; l'article écrit pourtant « significantly ». **Pas d'ablation**, comme on l'a vu. Un critère « modélisée » **tolérant**, appliqué à la main par l'équipe. Une **référence humaine faible** : des novices, et le gain de temps, pourtant l'argument du copilote, n'est jamais mesuré. Enfin, la **fuite** : les stories sont en ligne depuis 2008, et le script de génération n'est pas publié, pas plus que le fichier de patrons qu'il référence.
 
-Un : l'**échelle**. L'évaluation détaillée porte sur 45 CQ issues d'un cours de 2008.
+Bastien, la lecture sous l'angle de nos cours.
 
-Deux : une **seule exécution** par configuration, sans mesure de variance, alors que les LLM sont stochastiques. o1 et Llama tournent avec leurs paramètres par défaut et GPT-4 à température 0. L'article écrit « significantly » sans aucun test statistique.
+### Slide 18 · Lecture RC et Web sémantique — B · 1:05 [11:30]
 
-Trois : **pas d'ablation**, comme nous l'avons vu.
+Sur les six cartes, quatre points comptent le plus.
 
-Quatre : le critère « modélisée » est volontairement tolérant et appliqué à la main par l'équipe. Quant aux superflus, ils dépendent des requêtes choisies.
+**La sémantique.** Fusionner les fragments revient à faire une union de graphes RDF. Comme les domaines s'intersectent, P19 apparaît mécaniquement dès que deux CQ redéclarent la même propriété.
 
-Cinq : la **référence humaine** est faible. Ce sont des novices et non des experts, et le gain de temps, qui est l'argument principal du copilote, n'est jamais mesuré.
+**Le profil OWL 2 DL.** xsd:date et xsd:gYear ne font pas partie de la datatype map d'OWL 2, et une propriété transitive ne peut pas porter de cardinalité. Ces ontologies sortent d'OWL 2 DL.
 
-Six : la **fuite et la reproductibilité**. Les stories sont en ligne depuis 2008, donc probablement dans les données d'entraînement. Et le dépôt ne contient pas le script de génération : le fichier de patrons qu'il référence est absent.
+**La terminologie.** Leur « réification » est en fait le motif de relation n-aire du W3C, pas rdf:Statement ni RDF-star.
 
-Je repasse la parole à Bastien pour la lecture sous l'angle de nos cours.
+**Le raisonneur.** L'évaluation n'en utilise aucun : ni test de cohérence, ni recherche de classes insatisfiables, ni test SHACL sur des données. De plus, seuls 3 fichiers sur 18 réutilisent un vocabulaire externe comme OWL-Time : tout le reste est en example.org.
 
-### Slide 18 · Lecture RC et Web sémantique — B · 1:15 [15:25]
+La piste naturelle : renvoyer au LLM le diagnostic du raisonneur, d'OOPS! ou de SHACL, pour qu'il corrige son ontologie.
 
-Avec les notions du master, six points ressortent.
+### Slide 19 · Nos vérifications — B · 0:35 [12:05]
 
-**La sémantique.** Fusionner les fragments CQ par CQ revient à faire une union de graphes RDF. Comme les domaines s'intersectent, P19 apparaît mécaniquement dès que deux CQ redéclarent la même propriété. Il faudrait une vraie intégration d'ontologies, pas une concaténation.
+Nous avons repassé les 18 ontologies publiées. *(une carte à la fois)* Trois ne sont même pas du Turtle valide. Quatorze des quinze autres ont au moins un P19. Une seule est acceptée par HermiT. Et pour Théâtre avec Ontogenia et o1, le rapport OOPS! publié liste **4** cas de P19, alors que le Tableau 1 affiche **0**. C'est probablement une erreur de report.
 
-**Le profil OWL 2 DL.** xsd:date et xsd:gYear ne font pas partie de la datatype map d'OWL 2. Et une propriété transitive ne peut pas apparaître dans une restriction de cardinalité, puisque seules les propriétés simples y sont autorisées. Ces ontologies sortent donc d'OWL 2 DL.
-
-**La terminologie.** Ce que les auteurs appellent « réification » est en fait le motif de relation n-aire de la note W3C, ou le patron *Situation*. À ne pas confondre avec la réification RDF, rdf:Statement, ni avec RDF-star.
-
-**La réutilisation.** Seuls 3 fichiers sur 18 utilisent un vocabulaire externe comme OWL-Time ; tout le reste est en example.org. C'est contraire aux principes du Linked Data comme à LOT.
-
-**Le raisonneur.** L'évaluation n'en utilise aucun : pas de test de cohérence, pas de recherche de classes insatisfiables, pas de test SHACL sur des données.
-
-**L'axiomatisation.** Avec seulement 3 CQ de restriction sur 100, on évalue surtout des schémas légers.
-
-La piste naturelle est une boucle neuro-symbolique : renvoyer au LLM le diagnostic du raisonneur, d'OOPS! ou de SHACL, puis lui faire corriger son ontologie.
-
-### Slide 19 · Nos vérifications — B · 0:50 [16:15]
-
-Nous avons repassé les 18 ontologies publiées.
-
-*(une carte à la fois)* Trois fichiers ne sont même pas du Turtle valide, parce qu'il manque des préfixes. Sur les quinze fichiers lisibles, quatorze ont au moins un P19, détecté par une requête SPARQL. Un seul fichier sur dix-huit est accepté par HermiT. Enfin, pour Théâtre avec Ontogenia et o1, le rapport OOPS! publié par les auteurs liste **4** cas de P19, alors que le Tableau 1 affiche **0**. C'est probablement une erreur de report.
-
-*(montrer le code)* Voici l'exemple concret, tiré de l'ontologie classée première : hasStartDate a trois domaines et trois portées incompatibles. Passons à la démo.
+*(montrer le code)* Dans l'ontologie classée première, hasStartDate a trois domaines et trois portées incompatibles. Passons à la démo.
 
 ---
 
-## Partie 6 — Démo (A au clavier, B commente, ≈ 2 min 45)
+## Partie 6 — Démo (A au clavier, B commente, ≈ 2 min)
 
-### Slide 20 · Démo — 2:45 [19:00]
+### Slide 20 · Démo — 2:00 [14:05]
 
 *Préparation avant la séance : un terminal ouvert dans `demo/`, police agrandie, `pip install -r requirements.txt` déjà fait, et la commande déjà lancée une fois pour vérifier que Java répond.*
 
 **A** *(tape `python demo.py`)*
 
-**Étape 1, ≈ 25 s.**
-**B** : « Le parseur rdflib charge les 18 fichiers. Trois sont refusés : *Prefix owl: not bound*. Le LLM a oublié de déclarer ses préfixes, c'est le P37/P39 du Tableau 1. »
+**Étape 1, ≈ 15 s.**
+**B** : « rdflib charge les 18 fichiers. Trois sont refusés : *Prefix owl: not bound*. Le LLM a oublié ses préfixes. »
 
 *(Entrée)*
 
-**Étape 2, ≈ 50 s.**
-**B** : « Voici la requête SPARQL qui détecte P19 : on regroupe par propriété et on garde celles qui ont plus d'un domaine ou d'une portée distincte, avec GROUP BY et HAVING. *(montrer le tableau)* La colonne P19 est presque partout positive. La dernière colonne, c'est HermiT : un seul fichier sur dix-huit est accepté, les autres sont refusés pour des types de données hors OWL 2 ou pour une propriété non simple sous une cardinalité. »
+**Étape 2, ≈ 40 s.**
+**B** : « La requête SPARQL qui détecte P19 regroupe par propriété et garde celles qui ont plus d'un domaine, avec GROUP BY et HAVING. *(montrer le tableau)* La colonne P19 est presque partout positive. Dernière colonne, HermiT : un seul fichier accepté, les autres sont refusés pour des types de données hors OWL 2 ou une cardinalité sur une propriété non simple. »
 
 *(Entrée)*
 
-**Étape 3, ≈ 50 s.**
-**B** : « On zoome sur la meilleure ontologie. hasStartDate a trois domaines. On ajoute un seul fait tiré de la story : le contrat de Fabio commence le 1er mai 2004. *(Entrée)* Avec la règle rdfs2, le contrat devient aussi une TimePeriod et un TimeInterval. *(Entrée)* HermiT refuse le fichier tel quel ; après une réparation manuelle de quelques triplets, l'ontologie est cohérente. »
+**Étape 3, ≈ 40 s.**
+**B** : « On ajoute un seul fait : le contrat de Fabio commence le 1er mai 2004. *(Entrée)* Avec la règle rdfs2, le contrat devient aussi une TimePeriod et un TimeInterval. *(Entrée)* HermiT refuse le fichier tel quel ; après quelques réparations à la main, il est cohérent. »
 
 *(Entrée)*
 
-**Étape 4, ≈ 40 s.**
-**B** : « Pour finir, la CQ verification comme dans l'article. La requête de la CQ13 renvoie bien Fabio Bianchi, le Grand Theatre et la date : la CQ est modélisée. La CQ11, la date de la première, est modélisée deux fois dans le même fichier, une fois avec une date et une fois avec un objet Premiere vide. C'est un élément superflu au sens de l'article. »
+**Étape 4, ≈ 25 s** *(à sauter en cas de retard)*.
+**B** : « Enfin, la CQ verification de l'article : la requête de la CQ13 renvoie bien Fabio, le théâtre et la date. La CQ11, elle, est modélisée deux fois dans le même fichier : c'est un élément superflu. »
 
 **Plan B** si Java ou le script échoue : rester sur la slide 19, qui reprend exactement ces sorties, et dire : « Les résultats que nous allions montrer sont ceux-ci. »
 
-### Slide 21 · Conclusion — A · 0:40 [19:40]
+### Slide 21 · Conclusion — A · 0:35 [14:40]
 
-Pour conclure, reprenons les trois questions.
+Pour conclure : selon l'article, un LLM récent bien guidé fait au moins aussi bien qu'un novice, et un seul critère d'évaluation ne suffit pas.
 
-Pour l'article, un LLM récent bien guidé fait au moins aussi bien qu'un novice ; un seul critère d'évaluation ne suffit pas ; et les erreurs typiques portent sur les domaines et portées, les propriétés inverses et la redondance.
-
-Notre lecture est que la couverture des CQ mesure le **vocabulaire**, pas la **logique**. Il faut ajouter à l'évaluation ce que nous apprenons en cours : un raisonneur, un contrôle de profil OWL 2 et des tests sur des données. L'outil est utile pour démarrer une ontologie, à condition de garder l'ontologue dans la boucle.
+Notre lecture : la couverture des CQ mesure le **vocabulaire**, pas la **logique**. Il faut ajouter un raisonneur, un contrôle du profil OWL 2 et des tests sur des données. L'outil est utile pour démarrer, à condition de garder l'ontologue dans la boucle.
 
 Merci de votre attention, nous prenons vos questions.
 

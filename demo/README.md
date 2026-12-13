@@ -1,6 +1,6 @@
 # Démo : Ontology Generation using LLMs (Lippolis et al., ESWC 2025)
 
-Ce dossier contient une démo de 3 à 4 minutes qui rejoue une partie de l'évaluation de l'article sur les **18 ontologies générées publiées par les auteurs**
+Ce dossier contient une démo d’environ 2 minutes qui rejoue une partie de l'évaluation de l'article sur les **18 ontologies générées publiées par les auteurs**
 (dépôt <https://github.com/dersuchendee/Onto-Generation>, licence MIT : `data/incremental/`, `data/Dataset.xlsx`, prompt Memoryless CQbyCQ).
 
 Le dépôt ne fournit **pas** de pipeline exécutable : on y trouve les prompts, le jeu de données et les sorties. La démo vérifie donc ces sorties avec les outils vus en cours (RDF/Turtle, SPARQL, RDFS, OWL 2 DL).

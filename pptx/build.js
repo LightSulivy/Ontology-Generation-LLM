@@ -127,7 +127,7 @@ section("Contexte et problématique");
 }
 
 { // 2 — plan
-  const s = content("plan", "Plan", "Six temps, environ 20 minutes");
+  const s = content("plan", "Plan", "Six temps, environ 15 minutes");
   const items = [
     ["01", "Problématique", "Le coût de l’ingénierie ontologique, CQ et user stories"],
     ["02", "Solution", "Memoryless CQbyCQ et Ontogenia, deux modes de génération"],
@@ -520,7 +520,7 @@ section("Regard critique, démo et conclusion");
 }
 
 { // 20 — démo
-  const s = content("demo", "06 · Démo · environ 3 minutes", "Rejouer l’évaluation avec les outils du cours",
+  const s = content("demo", "06 · Démo · environ 2 minutes", "Rejouer l’évaluation avec les outils du cours",
     { master: "SOMBRE", source: "Script demo/demo.py · Entrée pour passer d’une étape à l’autre" });
   const steps = [
     "Charger les 18 fichiers : 3 refusés par le parseur Turtle",
